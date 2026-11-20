@@ -1,0 +1,22 @@
+#View User
+###
+GET http://127.0.0.1:8000/accounts/user/22/
+Accept: application/json
+Authorization: Basic allwin02:password
+
+#edit user profile
+###
+GET  http://127.0.0.1:8000/accounts/trainer/profile/5/
+Accept: application/json
+Authorization: bearer 06e0f8de41301941729ef16d83d88d8b9e2f6de5
+
+
+#Profile edit
+###
+PATCH http://127.0.0.1:8000/accounts/trainerprofile/edit/6/
+Content-Type: application/json
+Authorization: Basic allwin02:password
+
+{
+    "first_name":"all"
+}

@@ -15,11 +15,9 @@ class User(AbstractUser):
     phone=models.PositiveBigIntegerField(null=False,unique=True)
     ROLE_CHOICES=(
         ("Student","Student"),
-        ("Trainer","Trainer"),
-        ("Admin","Admin")
+        ("Trainer","Trainer")
     )
     role=models.CharField(max_length=20,choices=ROLE_CHOICES,null=False)
-
 
 
 class TrainerProfile(models.Model):
@@ -27,7 +25,10 @@ class TrainerProfile(models.Model):
     last_name=models.CharField(max_length=100,null=True)
     qualification=models.CharField(max_length=200,null=True)
     linkedin_url=models.URLField(null=True)
-    user_id=models.OneToOneField(User,on_delete=models.CASCADE)
+    user=models.OneToOneField(User,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.first_name
 
 class StudentProfile(models.Model):
     skills = models.CharField(max_length=200,null=True)
@@ -35,7 +36,7 @@ class StudentProfile(models.Model):
     passoutyear = models.CharField(max_length=20,null=True)
     githuburl = models.URLField(null=True)
     linkedurl = models.URLField(null=True)
-    user_id=models.OneToOneField(User,on_delete=models.CASCADE)
+    user=models.OneToOneField(User,on_delete=models.CASCADE)
 
 
 def create_profile(sender,instance,created,*args,**kwargs):
@@ -47,7 +48,7 @@ def create_profile(sender,instance,created,*args,**kwargs):
 post_save.connect(create_profile,sender=User)
 
 def send_account_creation_mail(sender,instance,created,*args,**kwargs):
-    if created and instance.role in ("Student","Trainer"):
+    if created:
         send_mail(
             "Account Creation Confirmation.",
             f"""Dear {instance.username},\n\t You have sucessfulyy created account in Learnly Application.\n
