@@ -3,7 +3,6 @@ from django.shortcuts import render,get_object_or_404
 from rest_framework.views import APIView
 from rest_framework.generics import UpdateAPIView,RetrieveAPIView,DestroyAPIView
 from rest_framework import authentication,permissions
-from rest_framework.authentication import TokenAuthentication
 from rest_framework.response import Response
 
 
@@ -21,7 +20,6 @@ from accounts.serializers import TrainerProfile
 class SignupView(APIView):
     def post(self,request):
         form_data=request.data
-        user_role=form_data.get("role")
         serializer_instance=UserSerializer(data=form_data)
         if serializer_instance.is_valid():
             cleaned_data=serializer_instance.validated_data

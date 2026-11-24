@@ -25,7 +25,7 @@ class Courses(models.Model):
     ("Career & Interview Prep", "career-and-interview-prep")
     )
     category=models.CharField(max_length=200,choices=CATEGORY_CHOICES,null=False)
-    trainer=models.ForeignKey(TrainerProfile,on_delete=models.CASCADE,related_name="Course-Trainer")
+    trainer=models.ForeignKey(User,on_delete=models.CASCADE,related_name="course_trainer")
 
     DURATION_CHOICES=(
         ("3 Months","three-months"),
