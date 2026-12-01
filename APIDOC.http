@@ -26,7 +26,7 @@ post http://127.0.0.1:8000/accounts/token/
 Content-Type: application/json
 
 {
-    "username":"allwin",
+    "username":"student01",
     "password":"password"
 }
 
@@ -35,8 +35,18 @@ Content-Type: application/json
 ###
 PATCH http://127.0.0.1:8000/courses/1/
 Content-Type: application/json
-Authorization: token 06e0f8de41301941729ef16d83d88d8b9e2f6de5
+Authorization: token c17d20570cbb24e9f5b6e77e831cd82721d7ee89
 
 {
     "price":55000
+}
+
+###
+Post http://127.0.0.1:8000/modules/add/
+Content-Type: application/json
+Authorization: token c17d20570cbb24e9f5b6e77e831cd82721d7ee89
+
+{
+    "title":"Module 01",
+    "course":2
 }

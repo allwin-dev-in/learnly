@@ -5,14 +5,12 @@ from rest_framework.views import APIView
 from rest_framework.generics import CreateAPIView,ListAPIView,RetrieveAPIView,UpdateAPIView
 from rest_framework.views import Response
 
-from accounts.models import TrainerProfile
 
 from courses.models import Courses
 from courses.serializers import CoursesSerializer
 from courses.permission import IsOwner,IsTrainer
 
 # Create your views here.
-
 
 class CourseCreateListView(APIView):
     authentication_classes=[authentication.TokenAuthentication]
@@ -43,3 +41,5 @@ class CourseRetriveUpdateView(RetrieveAPIView,UpdateAPIView):
 
     serializer_class=CoursesSerializer
     queryset=Courses.objects.all()
+
+
