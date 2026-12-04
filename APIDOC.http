@@ -26,7 +26,7 @@ post http://127.0.0.1:8000/accounts/token/
 Content-Type: application/json
 
 {
-    "username":"student01",
+    "username":"allwin02",
     "password":"password"
 }
 
@@ -47,6 +47,20 @@ Content-Type: application/json
 Authorization: token c17d20570cbb24e9f5b6e77e831cd82721d7ee89
 
 {
-    "title":"Module 01",
-    "course":2
+    "title":"Module 07",
+    "course":1
 }
+
+#Retrive Module
+###
+get http://127.0.0.1:8000/modules/1/
+Accept: application/json
+# Authorization: token 06e0f8de41301941729ef16d83d88d8b9e2f6de5
+Authorization: token c17d20570cbb24e9f5b6e77e831cd82721d7ee89
+
+
+# APi call for listing courses
+###
+get http://127.0.0.1:8000/courses/course/
+Accept: application/json
+Authorization: token f45ed59840c83a988da783e7ca7bfe8bd724ab75

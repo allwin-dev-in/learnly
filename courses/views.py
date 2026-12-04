@@ -2,7 +2,7 @@ from django.shortcuts import render,get_object_or_404
 
 from rest_framework import authentication,permissions
 from rest_framework.views import APIView
-from rest_framework.generics import CreateAPIView,ListAPIView,RetrieveAPIView,UpdateAPIView
+from rest_framework.generics import RetrieveAPIView,UpdateAPIView
 from rest_framework.views import Response
 
 
@@ -18,7 +18,7 @@ class CourseCreateListView(APIView):
 
     def get(self,request):
         qs=Courses.objects.filter(created_by=request.user)
-        serializer_instance=CoursesSerializer(qs)
+        serializer_instance=CoursesSerializer(qs,many=True)
         return Response(serializer_instance.data)
 
     def post(self,request):
