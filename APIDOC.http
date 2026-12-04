@@ -64,3 +64,19 @@ Authorization: token c17d20570cbb24e9f5b6e77e831cd82721d7ee89
 get http://127.0.0.1:8000/courses/course/
 Accept: application/json
 Authorization: token f45ed59840c83a988da783e7ca7bfe8bd724ab75
+
+
+
+#Api call for adding lesson
+###
+post http://127.0.0.1:8000/lessons/add/
+Content-Type: application/json
+Authorization: token f45ed59840c83a988da783e7ca7bfe8bd724ab75
+
+{
+  "title": "title01",
+  "video_url": "http://1245782.sf.df.sgh",
+  "lesson_number": 1,
+  "duration":"2 hours",
+  "module":2
+}
