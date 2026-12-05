@@ -7,3 +7,9 @@ class IsStudent(BasePermission):
             return True
         else:
             return False   
+
+class IsStudentOwner(BasePermission):
+    def has_object_permission(self, request, view, obj):
+        return request.user==obj.student
+
+        
