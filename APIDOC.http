@@ -26,7 +26,7 @@ post http://127.0.0.1:8000/accounts/token/
 Content-Type: application/json
 
 {
-    "username":"allwin02",
+    "username":"trainer01",
     "password":"password"
 }
 
@@ -80,3 +80,24 @@ Authorization: token f45ed59840c83a988da783e7ca7bfe8bd724ab75
   "duration":"2 hours",
   "module":2
 }
+
+
+
+#list Tasks
+
+###
+Get http://127.0.0.1:8000/tasks/list/
+Content-Type: application/json
+Authorization: token f45ed59840c83a988da783e7ca7bfe8bd724ab75
+
+{
+    "title":"Task01",
+    "module":2
+
+}
+
+# Retrive task
+###
+Get http://127.0.0.1:8000/tasks/1/
+Accept: application/json
+Authorization: token f45ed59840c83a988da783e7ca7bfe8bd724ab75
